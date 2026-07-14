@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#111;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+    padding:40px;
+}
+
+#galleryTitle{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:40px;
+}
+
+#gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+    max-width:1400px;
+    margin:auto;
+}
+
+#gallery img{
+    width:100%;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+#gallery img:hover{
+    transform:scale(1.03);
+}
+</style>
+</head>
+<body>
+
+<h1 id="galleryTitle"></h1>
+
+<div id="gallery"></div>
+
+<script>
+
+const galleries = {
+
+    posters: 7,
+
+    campaigns: 10,
+
+    logo: 3,
+
+    covers: 5,
+
+    thumbnails: 1
+
+};
+
+const params = new URLSearchParams(window.location.search);
+
+const category = params.get("cat");
+
+document.getElementById("galleryTitle").textContent =
+category.charAt(0).toUpperCase() + category.slice(1);
+
+const gallery = document.getElementById("gallery");
+
+const count = galleries[category];
+
+for(let i = 1; i <= count; i++){
+
+    const img = document.createElement("img");
+
+    img.src = `images/${category}/${i}.webp`;
+
+    img.loading = "lazy";
+
+    gallery.appendChild(img);
+
+}
+
+</script>
+
+</body>
+</html>
